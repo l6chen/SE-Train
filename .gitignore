@@ -1,0 +1,13 @@
+# PyCharm
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Synthetic data
+synthetic_data/
+
+# Experiment outputs
+exp_gtcrn_*/

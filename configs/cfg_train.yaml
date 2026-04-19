@@ -11,8 +11,8 @@ optimizer:
 
 scheduler:
   kwargs:
-    warmup_steps: 25000
-    decay_until_step: 250000
+    warmup_steps: 5
+    decay_until_step: 30
     max_lr: 1e-3
     min_lr: 1e-6
 
@@ -32,35 +32,43 @@ loss:
   lamda_ri: 30
   lamda_mag: 70
 
-train_dataset: 
+train_dataset:
+  clean_dir: /media/nick/Elements/DNS-Challenge/datasets/clean
+  noise_dir: /media/nick/Elements/DNS-Challenge/datasets/noise
+  rir_dir: /media/nick/Elements/DNS-Challenge/datasets/impulse_responses
+  fs: 16000
   length_in_seconds: 10
-  num_data_tot: 72000  # 200 h
-  num_data_per_epoch: 10000
-  random_start_point: False
+  snr_range: [-5, 15]
+  num_data_per_epoch: 40000
   train: True
 
-train_dataloader: 
-  batch_size: 8
+train_dataloader:
+  batch_size: 32
   num_workers: 4
   drop_last: True
   pin_memory: True
 
-validation_dataset: 
+validation_dataset:
+  clean_dir: /media/nick/Elements/DNS-Challenge/datasets/clean
+  noise_dir: /media/nick/Elements/DNS-Challenge/datasets/noise
+  rir_dir: /media/nick/Elements/DNS-Challenge/datasets/impulse_responses
+  fs: 16000
   length_in_seconds: 10
-  random_start_point: False
+  snr_range: [-5, 15]
+  val_num: 1000
   train: False
 
 validation_dataloader:
-  batch_size: 4
-  num_workers: 4
+  batch_size: 2
+  num_workers: 2
   pin_memory: True
 
 samplerate: 16000
 
 trainer:
-  epochs: 200
+  epochs: 100
   save_checkpoint_interval: 1
   clip_grad_norm_value: 3.0
-  exp_path: /data/ssd0/xiaobin.rong/study_se/DNS3/exp_gtcrn
+  exp_path: /home/nick/PycharmProjects/SEtrain/exp_gtcrn
   resume: False
   resume_datetime: 2024-12-31-14h28m
